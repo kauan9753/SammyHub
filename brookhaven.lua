@@ -1,89 +1,101 @@
--- BROOKHAVEN GUI by Sammy
+-- SammyHub | Brookhaven
+-- GUI limpa, azul, animada
 
 local Players = game:GetService("Players")
 local UIS = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
 local player = Players.LocalPlayer
 
--- ScreenGui
+-- GUI
 local gui = Instance.new("ScreenGui")
-gui.Name = "SammyGUI"
+gui.Name = "SammyHub"
 gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
 
--- BOTÃO REDONDO
+-- BOTÃO REDONDO (SONIC)
 local openBtn = Instance.new("ImageButton")
 openBtn.Parent = gui
-openBtn.Size = UDim2.fromOffset(60,60)
-openBtn.Position = UDim2.new(0,20,0.4,0)
-openBtn.Image = "rbxassetid://24841163"
-openBtn.BackgroundColor3 = Color3.fromRGB(0,0,0)
+openBtn.Size = UDim2.new(0, 64, 0, 64)
+openBtn.Position = UDim2.new(0, 20, 0.5, -32)
+openBtn.Image = "rbxassetid://71255075018541"
+openBtn.BackgroundTransparency = 1
 openBtn.BorderSizePixel = 0
 openBtn.AutoButtonColor = true
-openBtn.Name = "OpenButton"
 
-local corner = Instance.new("UICorner", openBtn)
-corner.CornerRadius = UDim.new(1,0)
+local btnCorner = Instance.new("UICorner")
+btnCorner.CornerRadius = UDim.new(1, 0)
+btnCorner.Parent = openBtn
 
--- GUI PRINCIPAL
+-- FRAME PRINCIPAL
 local main = Instance.new("Frame")
 main.Parent = gui
-main.Size = UDim2.fromScale(0.6,0.6)
-main.Position = UDim2.fromScale(0.2,0.2)
-main.BackgroundColor3 = Color3.fromRGB(20, 90, 200)
-main.Visible = false
+main.Size = UDim2.new(0, 460, 0, 300)
+main.Position = UDim2.new(0.5, -230, 0.5, -150)
+main.BackgroundColor3 = Color3.fromRGB(25, 100, 220)
 main.BorderSizePixel = 0
+main.Visible = false
 
-local mainCorner = Instance.new("UICorner", main)
-mainCorner.CornerRadius = UDim.new(0,20)
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 20)
+mainCorner.Parent = main
 
 -- TÍTULO
 local title = Instance.new("TextLabel")
 title.Parent = main
-title.Size = UDim2.new(1,0,0,50)
+title.Size = UDim2.new(1, -20, 0, 50)
+title.Position = UDim2.new(0, 20, 0, 10)
 title.BackgroundTransparency = 1
-title.Text = "SAMMY HUB"
-title.TextColor3 = Color3.new(1,1,1)
+title.Text = "SammyHub | Brookhaven"
 title.Font = Enum.Font.GothamBold
-title.TextScaled = true
+title.TextSize = 24
+title.TextColor3 = Color3.new(1,1,1)
+title.TextXAlignment = Enum.TextXAlignment.Left
 
--- FECHAR
+-- BOTÃO FECHAR
 local close = Instance.new("TextButton")
 close.Parent = main
-close.Size = UDim2.fromOffset(40,40)
-close.Position = UDim2.new(1,-50,0,5)
-close.Text = "X"
-close.BackgroundColor3 = Color3.fromRGB(200,50,50)
-close.TextColor3 = Color3.new(1,1,1)
+close.Size = UDim2.new(0, 36, 0, 36)
+close.Position = UDim2.new(1, -50, 0, 15)
+close.Text = "✕"
 close.Font = Enum.Font.GothamBold
-close.TextScaled = true
+close.TextSize = 18
+close.TextColor3 = Color3.new(1,1,1)
+close.BackgroundColor3 = Color3.fromRGB(220, 60, 60)
 close.BorderSizePixel = 0
 
-local closeCorner = Instance.new("UICorner", close)
+local closeCorner = Instance.new("UICorner")
 closeCorner.CornerRadius = UDim.new(1,0)
+closeCorner.Parent = close
 
--- ABRIR / FECHAR
-openBtn.MouseButton1Click:Connect(function()
-	main.Visible = not main.Visible
-end)
+-- ANIMAÇÃO ABRIR
+local function openUI()
+	main.Visible = true
+	main.Size = UDim2.new(0, 0, 0, 0)
+	TweenService:Create(
+		main,
+		TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+		{Size = UDim2.new(0, 460, 0, 300)}
+	):Play()
+end
 
+openBtn.MouseButton1Click:Connect(openUI)
 close.MouseButton1Click:Connect(function()
 	main.Visible = false
 end)
 
--- ARRASTAR GUI
+-- ARRASTAR
 local dragging, dragStart, startPos
 
-title.InputBegan:Connect(function(input)
+main.InputBegan:Connect(function(input)
 	if input.UserInputType == Enum.UserInputType.MouseButton1 then
 		dragging = true
 		dragStart = input.Position
 		startPos = main.Position
-	end
-end)
-
-UIS.InputEnded:Connect(function(input)
-	if input.UserInputType == Enum.UserInputType.MouseButton1 then
-		dragging = false
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				dragging = false
+			end
+		end)
 	end
 end)
 
